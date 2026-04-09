@@ -37,29 +37,26 @@ def ocr_images(images: list[Image.Image]) -> list[str]:
     """Run Surya OCR on a list of PIL Images, return list of extracted text strings."""
     _, det_predictor, rec_predictor = get_surya_models()
 
-    task_names = [TaskNames.ocr_with_boxes] * len(images)
-    highres_flags = [True] * len(images)
-    
-    print(f"Running Surya OCR on {len(images)} images...")
-    predictions_by_image = rec_predictor(
-        images,
-        task_names=task_names,
-        det_predictor=det_predictor,
-        highres_images=images,
-        math_mode=True,
-    )
-
     page_texts = []
-    for pred in predictions_by_image:
-        lines = []
-        # Support for text_lines based on the schema
-        for line in pred.text_lines:
-            lines.append(line.text)
+    
+    print(f"Running Surya OCR on {len(images)} images (page by page to optimize CPU memory)...")
+    for i, img in enumerate(images):
+        print(f"Processing page {i+1} of {len(images)}...")
+        pred = rec_predictor(
+            [img],
+            task_names=[TaskNames.ocr_with_boxes],
+            det_predictor=det_predictor,
+            highres_images=[img],
+            math_mode=True,
+        )[0]
+        
+        lines = [line.text for line in pred.text_lines]
         page_texts.append("\n".join(lines))
+        
     return page_texts
 
 
-def pdf_to_images(pdf_bytes: bytes, dpi: int = 200):
+def pdf_to_images(pdf_bytes: bytes, dpi: int = 130):
     """Convert every page of a PDF to a list of PIL Images using PyMuPDF."""
     doc = pymupdf.open(stream=pdf_bytes, filetype="pdf")
     images = []
