@@ -1,0 +1,80 @@
+# --- Python & Virtual Environments ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# --- Flask Specifics ---
+instance/
+.webassets-cache
+.flaskenv
+
+# --- PyTorch & Machine Learning ---
+# Ignore model files and weights, as they are huge.
+*.pt
+*.pth
+*.pkl
+*.model
+*.onnx
+*.safetensors
+*.bin
+
+# --- Data & Logs ---
+data/
+datasets/
+logs/
+*.csv
+*.tsv
+*.dat
+*.out
+*.log
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Secrets ---
+# Never commit API keys, passwords, or environment variables!
+.env
+.env.local
+.secret
+secrets.json
+
+# --- Jupyter Notebooks ---
+.ipynb_checkpoints/
+*.ipynb
+
+# --- IDEs & OS ---
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# --- HebOCR Specifics ---
+# Ignore any temp uploaded or processed images/PDFs in the root
+*.pdf
+*.jpg
+*.jpeg
+*.png
+*.webp
+*.tiff
+tmp/
+temp/
